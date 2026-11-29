@@ -1,0 +1,23 @@
+{
+  "id": "garber-et-al-2026-tamari-boolean-antichains",
+  "revision": 2,
+  "problem_ids": [
+    "garber-et-al-2026-tamari-boolean-antichains"
+  ],
+  "topic": "The first sentence of Question 6.2 of Counting Boolean Antichains (arXiv:2608.27126v2, p. 22)",
+  "title": "The Tamari order on maximum Boolean antichains: Garber et al.'s question",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "In answer to the first sentence of Question 6.2 of Garber, Goltermann, Horiatakis, König and Gottesman’s Counting Boolean Antichains (§6, p. 22, arXiv:2608.27126v2), a nested-interval encoding identifies the maximum Boolean antichains on trees with n+1 internal nodes, ordered by inclusion of their generated ideals, with the Tamari lattice on n internal nodes. This order agrees with noncrossing refinement and with Dyck-path height order only for n=1,2. The same intervals count the size-k families contained in a maximum family. We also describe the maximum-family order in any finite distributive lattice.",
+  "summary": "The Lean declaration D5.S3.Combinatorics.Lattices.Tamari.result proves Theorem 1. Written proofs give the Catalan-binomial count of families contained in a maximum family, the maximum-family product order for finite distributive lattices, and the count of Boolean antichains whose generated upper set is a nonempty interval.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/85c46da0f9690e344c90806ae73b8257353526fa/D5/S3/Combinatorics/Lattices/Tamari/GarberQuestion62.lean#L158"
+}

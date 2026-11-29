@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The Tamari order on maximum Boolean antichains: Garber et al.'s question},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Combinatorics; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tam}{\mathcal{T}}
+\newcommand{\NC}{\mathrm{NC}}
+\newcommand{\Dyck}{\mathcal{D}}
+\newcommand{\Ideals}{\mathcal{J}}
+\title{The Tamari order on maximum Boolean antichains: Garber et al.'s question}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In answer to the first sentence of Question~6.2 of Garber, Goltermann, Horiatakis, K\"onig and Gottesman's \emph{Counting Boolean Antichains} (\S6, p.~22, arXiv:2608.27126v2), a nested-interval encoding identifies the maximum Boolean antichains on trees with $n+1$ internal nodes, ordered by inclusion of their generated ideals, with the Tamari lattice on $n$ internal nodes. This order agrees with noncrossing refinement and with Dyck-path height order only for $n=1,2$. The same intervals count the size-$k$ families contained in a maximum family. We also describe the maximum-family order in any finite distributive lattice.
+\end{abstract}
+
+\section{The ordered families}
+Write $\Tam_m$ for the Tamari lattice of full binary trees on $m$ internal nodes, with the right rotation $((XY)Z)\to(X(YZ))$ increasing in any subtree. For a finite lattice with top $\top$, a Boolean antichain $C$ is an antichain not containing $\top$ such that
+\begin{equation}\label{eq:bool}
+ (\bigwedge S)\vee(\bigwedge T)=\bigwedge(S\cap T)\qquad (S,T\subseteq C),\quad \bigwedge\varnothing=\top.
+\end{equation}
+This is the convention of \cite[\S2, (2.a)]{garber}. The generated ideal is $\downarrow C=\{x:x\le c\text{ for some }c\in C\}$. Equation~\eqref{eq:bool} defines the families; the comparison between families is inclusion of their generated ideals, not inclusion of the families themselves.
+
+Let $\NC_n$ be the noncrossing partitions of $[n]=\{1,\ldots,n\}$ in cyclic order, with the refinement order. Let $\Dyck_n$ be the Dyck paths from $(0,0)$ to $(2n,0)$ with up- and down-steps, never below height zero, compared by height at every step. These paths can alternatively be ordered by transporting the rotation order through the binary tree--Dyck path bijection (recursively, a leaf gives the empty path and a node with left and right paths $P,Q$ gives $UPDQ$).
+
+\begin{theorem}\label{thm:main}
+Let $n\ge1$. The maximum cardinality of a Boolean antichain in $\Tam_{n+1}$ is $n$. Ordered by inclusion of their generated ideals, the antichains of that size form a poset isomorphic to $\Tam_n$. This poset is isomorphic to $\NC_n$ in refinement order, or to $\Dyck_n$ in pointwise height order, exactly when $n\le2$, in either case. With the Tamari order on Dyck paths (transported by the tree--Dyck path bijection), the isomorphism holds for every $n$.
+\end{theorem}
+
+Garber et al.~\cite[Def.~5.4.2, Lem.~5.4.3 and Thm.~5.4.4]{garber} characterize the maximum-size families by valid labellings and count them by the Catalan number. The interval encoding below gives the order comparison in addition to the classification.
+Korea Superintelligence Labs~\cite[\S\S4--5 and \S7]{ksl} enumerate all sizes for a finite range and explicitly leave the comparison of generated ideals untreated.
+
+\section{Intervals and the Tamari model}
+We use the standard right-bracketing-function realization of $\Tam_m$: the vectors $b=(b(1),\ldots,b(m))$ ordered coordinatewise and satisfying
+\begin{equation}\label{eq:bracket}
+ i\le b(i)\le m,\qquad i\le j\le b(i)\ \Longrightarrow\ b(j)\le b(i).
+\end{equation}
+See Huang and Tamari \cite{huang} and the bracket-vector description of Ceballos, Padrol and Sarmiento \cite[\S4]{ceballos}. Here $\bot(i)=i$ and $\top(i)=m$. Meets are coordinatewise minima, including the constant $m$ for the empty meet: for a nonempty family, if $j$ lies in the range from $i$ to the minimum at $i$, it lies in the range for each vector, and the vector attaining the minimum at $i$ bounds the minimum at $j$.
+
+Put $m=n+1$. For $1\le a\le s\le n$, let $r_s(a)$ have value $s$ on $[a,s]$ and $m$ elsewhere. These vectors satisfy \eqref{eq:bracket}. A proper vector has a fixed coordinate $s<m$: choose $i$ with $b(i)=s<m$, and apply \eqref{eq:bracket} at $j=s$. Distinct members of a Boolean antichain cannot share such a coordinate, since their join is $\top$ by \eqref{eq:bool}, but both would lie below the proper vector $r_s(s)$. Hence there are at most $n$ members. If there are $n$, each has just one fixed coordinate below $m$, and every $s\in[n]$ occurs. Every entry of the member with coordinate $s$ that lies below $m$ must equal $s$. If its first such entry is at $a_s$, \eqref{eq:bracket} forces value $s$ throughout $[a_s,s]$, so the member is $r_s(a_s)$.
+
+\begin{lemma}\label{lem:interval}
+The $n$ vectors $r_s(a_s)$, $1\le s\le n$, form a Boolean antichain exactly when
+\begin{equation}\label{eq:lam}
+ s<t,\ a_t\le s\quad\Longrightarrow\quad a_t\le a_s.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If \eqref{eq:lam} fails, take $s<t$ with $a_s<a_t\le s$ and put $p=a_t-1$, so $1\le p<s<t$ and $a_s\le p$. Take $S=\{r_s(a_s),r_t(a_t)\}$ and $T=\{r_p(a_p),r_t(a_t)\}$. The vector $r_t(p)$ is an upper bound of both meets: at $p$ the respective meets are at most $s$ and $p$, on $[a_t,t]$ both are at most $t$, and outside $[p,t]$ the bound is $m$. But $\bigwedge(S\cap T)=r_t(a_t)$ exceeds this bound at $p$, contradicting \eqref{eq:bool}.
+
+Conversely, suppose \eqref{eq:lam} holds. These proper vectors are incomparable for distinct endpoints: for $s<t$, the values at $s$ prevent $r_t(a_t)\le r_s(a_s)$, and those at $t$ prevent the reverse. Let $u$ be any upper bound on the meets of two subfamilies $S$ and $T$. We prove $\bigwedge(S\cap T)\le u$. Fix $i$ with $u(i)<m$; the other coordinates impose no condition. Among rows of $S\cup T$ covering $i$ with endpoint at most $u(i)$ choose one with largest endpoint $s$. Such a row exists from $\bigwedge S\le u$ and the coordinatewise minimum formula. If this row were absent from either subfamily $V\in\{S,T\}$, then at coordinate $s$ the inequality $\bigwedge V\le u$ gives a row of $V$ with $a_t\le s\le t\le u(s)\le u(i)$, where the last inequality follows from \eqref{eq:bracket}. Its endpoint is not $s$, so $t>s$. By \eqref{eq:lam}, $a_t\le a_s\le i$, so it covers $i$ and contradicts maximality of $s$. Thus the chosen row belongs to $S\cap T$ and bounds its meet at $i$ by $u(i)$. This proves the claim for every upper bound $u$. Each of the two meets already lies below the intersection meet, which proves \eqref{eq:bool}.
+\end{proof}
+
+Taking $a_s=s$ gives equality in the size bound. For two row families with endpoints $a_s$ and $a'_s$, their generated ideals are nested precisely when each row of the first is below some row of the second. A comparison $r_s(a_s)\le r_t(a'_t)$ requires $s=t$ by the incomparability argument, which does not depend on nesting, and then is equivalent to $a_s\le a'_s$. Hence the family order is the coordinate order on the arrays $a$. The reflection
+\[
+ b(j)=n+1-a_{n+1-j}\qquad (1\le j\le n)
+\]
+turns \eqref{eq:lam} into \eqref{eq:bracket} with $m=n$ and reverses the coordinate order. This is a bijection onto the bracketing functions, since the change of indices and values is involutive. Mirroring a binary tree reverses each contextual right rotation and is itself an involution, so it gives an order isomorphism from $\Tam_n^{\mathrm{op}}$ to $\Tam_n$. The two reversals give the claimed isomorphism in the increasing convention. Transport to Dyck paths gives the Tamari-order assertion.
+
+\section{Why the other orders differ}
+In the right-bracket model of $\Tam_n$, each atom (an element covering $\bot$) is obtained by raising one coordinate $i<n$ from $i$ to $i+1$. These vectors satisfy \eqref{eq:bracket} and cover $\bot$; every nonbottom vector is above one of them. Thus there are $n-1$ atoms. In $\NC_n$, a pair of points with all other points singleton is noncrossing and covers the singleton partition, and every nonsingleton partition contains such a pair in some block. There are $\binom n2$ atoms, strictly more for $n\ge3$. Here refinement puts the singleton partition at the bottom \cite{kreweras}.
+
+In $\Tam_n$ the vectors $r_s(s)$ (now with top entry $n$), for $s<n$, are distinct coatoms: raising the only deficient coordinate $s$ to any $t>s$ forces $b(s)\ge b(t)=n$ by \eqref{eq:bracket}. There are therefore at least two coatoms for $n\ge3$. In the height order on Dyck paths of semilength $n\ge2$, compare the number of up-steps at each prefix (the height is twice this number minus the prefix length). The top path is $U^nD^n$. The path $U^{n-1}DUD^{n-1}$ agrees with the top in all prefix counts except at length $n$, where it has $n-1$ up-steps. Every path other than the top has at most $n-1$ up-steps in that prefix and lies below this path. There is thus a unique coatom, ruling out an isomorphism for $n\ge3$. For $n=1$ all three posets are singletons; for $n=2$ all three are two-element chains. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Families contained in a maximum family}
+Question~6.1 in \cite{garber} asks, in part, for the number of size-$k$ Boolean antichains for $2\le k<n$. The following counts the subclass that extends, by adding elements, to a maximum family.
+
+\begin{corollary}\label{cor:extendible}
+For $0\le k\le n$, the number of size-$k$ Boolean antichains in $\Tam_{n+1}$ contained in some size-$n$ Boolean antichain is
+\[
+ C_k\binom{n+k}{2k},\qquad C_k=\frac{1}{k+1}\binom{2k}{k}.
+\]
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:interval}, each such family is a set of $k$ nested-or-disjoint intervals with distinct right endpoints in $[n]$. Conversely any such set extends to a maximum family by adjoining $[s,s]$ for every missing right endpoint $s$. Singletons cannot cross an interval.
+
+Let $F=F(z,y)$ count these interval sets, with $z$ marking the size of the ground set and $y$ marking the number of chosen intervals. An empty ground set contributes $1$. If position $1$ is uncovered, delete it to get the contribution $zF$. Otherwise there is a unique inclusion-maximal interval $[1,s]$ containing it. Its right endpoint contributes $z$ and the interval contributes $y$. The intervals strictly inside it lie on $[1,s-1]$ because right endpoints are distinct; the other intervals lie on $[s+1,n]$. The two choices are independent and recover the original set, so $F=1+zF+yzF^2$. With $G=(1-z)F$ this becomes $G=1+(yz/(1-z)^2)G^2$. The Catalan generating function now gives $[y^k]F=C_kz^k/(1-z)^{2k+1}$, whose $z^n$ coefficient is the asserted count.
+\end{proof}
+
+Setting $y=1$ gives the large Schr\"oder generating function, so the total over $k$ is the $n$th large Schr\"oder number \cite[entry A006318]{oeis}: the terms $zF$ and $zF^2$ correspond, respectively, to a first horizontal double step and to an up-step followed by the first return and the remaining path.
+
+The restriction is necessary. In $\Tam_4$ the rows $r_2(1)$ and $r_3(2)$ have join $\top$: a proper common upper bound would have a fixed coordinate below $4$ shared by both rows. Two distinct proper elements with join $\top$ form a Boolean antichain (in \eqref{eq:bool} only the two disjoint nonempty subfamilies require a check). Their intervals $[1,2]$ and $[2,3]$ cross, so the pair is not contained in any maximum family.
+
+\section{Distributive lattices and generated filters}
+The second sentence of Question~6.1 and the second sentence of Question~6.2 ask about construction and order beyond Tamari lattices. In the distributive case, Li~\cite[Thm.~5.1]{li} obtains the disjoint-upper-set description from the pairwise-join criterion of \cite[Lem.~2.4]{garber}. Here that description also gives the order on the maximum families.
+
+\begin{proposition}\label{prop:dist}
+Let $P$ be a finite poset, with set of maximal elements $M$. Write $\Ideals(P)$ for its lattice of lower sets, including the empty set, and put
+\[
+ P_m=\{x\in P:\ \{a\in M:x\le a\}=\{m\}\}\qquad(m\in M).
+\]
+A family in $\Ideals(P)$ is Boolean precisely when the complements of its members are nonempty pairwise disjoint upper sets of $P$. The maximum size is $|M|$, and the size-$|M|$ families ordered by inclusion of their generated ideals form the product $\prod_{m\in M}\Ideals(P_m\setminus\{m\})$. For $P$ empty the product is a singleton, corresponding to the empty family.
+\end{proposition}
+\begin{proof}
+Joins in $\Ideals(P)$ are unions, so the characterization follows from the pairwise-join criterion and exclusion of $P$ itself. Each nonempty upper set contains a maximal element. The disjointness bound $|M|$ is achieved by taking the singleton upper sets $\{m\}$ for all $m\in M$. At equality each complementary upper set $U_m$ contains exactly one maximal element $m$, and lies in $P_m$ because every maximal element above a point of $U_m$ is in $U_m$. Conversely $P_m$ is an upper set, so any upper set of $P_m$ containing $m$ is an admissible $U_m$. Its complement in $P_m$ is an arbitrary lower set in $P_m\setminus\{m\}$.
+
+To compare two maximum families, each lower set $P\setminus U_m$ in the first must be contained in one of the lower sets $P\setminus U'_a$ in the second. This forces $U'_a\subseteq U_m$, hence $a=m$. After taking complements in $P_m$, this is exactly componentwise inclusion.
+\end{proof}
+
+By the finite distributive lattice representation theorem, every finite distributive lattice is of the form $\Ideals(P)$, with $P$ its poset of join-irreducibles. The proposition does not describe the order for arbitrary nondistributive lattices.
+
+\begin{corollary}\label{cor:filter}
+For a nonempty finite lattice $L$, the number of Boolean antichains whose generated upper set is a nonempty interval of $L$ is $|L|-1$.
+\end{corollary}
+\begin{proof}
+For an antichain $A$, the minimal elements of its generated upper set $\uparrow A=\{x:\exists a\in A,\ a\le x\}$ are exactly $A$. If nonempty, this upper set contains $\top$, so it is an interval exactly when it has one minimal element. Each singleton except $\{\top\}$ is Boolean and generates such an interval. This answers Question~6.3 of \cite{garber} for the upper set generated by the antichain.
+\end{proof}
+
+\paragraph{Proof coverage.} The Lean declaration \href{https://github.com/the-omega-institute/trureturing/blob/85c46da0f9690e344c90806ae73b8257353526fa/D5/S3/Combinatorics/Lattices/Tamari/GarberQuestion62.lean#L158}{\texttt{D5.S3.Combinatorics.Lattices.\allowbreak Tamari.result}} proves all the size and order assertions of Theorem~\ref{thm:main}. The counting formula, distributive product, and generated-filter count in Corollary~\ref{cor:extendible}, Proposition~\ref{prop:dist} and Corollary~\ref{cor:filter} have written proofs. Finite checks enumerate every Boolean antichain and every maximum-family comparison for $1\le n\le4$ and check the count in Corollary~\ref{cor:extendible} in that range.
+
+\begin{thebibliography}{9}
+\bibitem{garber} J.~Garber, L.~S. Goltermann, D.~Horiatakis, D.~K\"onig and T.~Gottesman, \emph{Counting Boolean Antichains}, arXiv:2608.27126v2 (2026), \url{https://arxiv.org/abs/2608.27126v2}.
+\bibitem{huang} S.~Huang and D.~Tamari, Problems of associativity: a simple proof for the lattice property of systems ordered by a semi-associative law, \emph{J. Combin. Theory Ser. A} \textbf{13} (1972), 7--13, \href{https://doi.org/10.1016/0097-3165(72)90003-9}{doi:10.1016/0097-3165(72)90003-9}.
+\bibitem{ceballos} C.~Ceballos, A.~Padrol and C.~Sarmiento, The $\nu$-Tamari lattice via $\nu$-trees, $\nu$-bracket vectors, and subword complexes, \emph{Electron. J. Combin.} \textbf{27}(1) (2020), P1.14, \href{https://doi.org/10.37236/8000}{doi:10.37236/8000}.
+\bibitem{kreweras} G.~Kreweras, Sur les partitions non crois\'ees d'un cycle, \emph{Discrete Math.} \textbf{1} (1972), 333--350, \href{https://doi.org/10.1016/0012-365X(72)90041-6}{doi:10.1016/0012-365X(72)90041-6}.
+\bibitem{ksl} Korea Superintelligence Labs, \emph{Boolean Antichains of Intermediate Size in the Tamari Lattice}, version 1 (2026), \url{https://ideosphere.ai/papers/tamari-boolean}.
+\bibitem{oeis} The OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A006318 (large Schr\"oder numbers), \url{https://oeis.org/A006318}.
+\bibitem{li} A.~C. Li, \emph{Boolean Antichains in Finite Lattices: Product Formulas and Matroid Applications}, version 4 (2026), \href{https://doi.org/10.5281/zenodo.22654914}{doi:10.5281/zenodo.22654914}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

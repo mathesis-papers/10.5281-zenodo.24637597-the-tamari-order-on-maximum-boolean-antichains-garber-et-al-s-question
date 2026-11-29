@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 76243,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "17c75b0f3193177b2e7ef7c51994c640b7d7f8e41ae48fa7774218a49121fb07",
+      "sha256": "17c75b0f3193177b2e7ef7c51994c640b7d7f8e41ae48fa7774218a49121fb07"
+    },
+    "source": {
+      "bytes": 10358,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "bb665136892251a1fc0994c2300eaeef005f779c4c44ccaff6079d766a3406f4",
+      "sha256": "bb665136892251a1fc0994c2300eaeef005f779c4c44ccaff6079d766a3406f4"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "In answer to the first sentence of Question 6.2 of Garber, Goltermann, Horiatakis, König and Gottesman’s Counting Boolean Antichains (§6, p. 22, arXiv:2608.27126v2), a nested-interval encoding identifies the maximum Boolean antichains on trees with n+1 internal nodes, ordered by inclusion of their generated ideals, with the Tamari lattice on n internal nodes. This order agrees with noncrossing refinement and with Dyck-path height order only for n=1,2. The same intervals count the size-k families contained in a maximum family. We also describe the maximum-family order in any finite distributive lattice.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "85c46da0f9690e344c90806ae73b8257353526fa",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/85c46da0f9690e344c90806ae73b8257353526fa/D5/S3/Combinatorics/Lattices/Tamari/GarberQuestion62.lean#L158"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 76243,
+      "sha256": "17c75b0f3193177b2e7ef7c51994c640b7d7f8e41ae48fa7774218a49121fb07",
+      "url": "/api/v1/collected-papers/garber-et-al-2026-tamari-boolean-antichains/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-29T10:17:35.287957261Z",
+    "record": "garber-et-al-2026-tamari-boolean-antichains",
+    "repository_name": "garber-et-al-2026-tamari-boolean-antichains",
+    "source": {
+      "bytes": 10358,
+      "sha256": "bb665136892251a1fc0994c2300eaeef005f779c4c44ccaff6079d766a3406f4",
+      "url": "/api/v1/collected-papers/garber-et-al-2026-tamari-boolean-antichains/files/source?version=2"
+    },
+    "title": "The Tamari order on maximum Boolean antichains: Garber et al.'s question",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-11-29T10:17:35.287957261Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "garber-et-al-2026-tamari-boolean-antichains"
+  }
+}

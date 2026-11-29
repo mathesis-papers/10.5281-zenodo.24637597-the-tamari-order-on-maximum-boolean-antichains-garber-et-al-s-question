@@ -1,0 +1,4 @@
+n=1: |T_(n+1)|=2; maximum size=1; maximum families=1; reflection reverses every ideal comparison; extendible counts by size=(1, 1)
+n=2: |T_(n+1)|=5; maximum size=2; maximum families=2; reflection reverses every ideal comparison; extendible counts by size=(1, 3, 2)
+n=3: |T_(n+1)|=14; maximum size=3; maximum families=5; reflection reverses every ideal comparison; extendible counts by size=(1, 6, 10, 5)
+n=4: |T_(n+1)|=42; maximum size=4; maximum families=14; reflection reverses every ideal comparison; extendible counts by size=(1, 10, 30, 35, 14)
