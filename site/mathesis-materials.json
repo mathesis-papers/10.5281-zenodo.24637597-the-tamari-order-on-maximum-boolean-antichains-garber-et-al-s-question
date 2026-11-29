@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "garber-et-al-2026-tamari-boolean-antichains",
-  "version": 2,
-  "repository_url": "https://github.com/mathesis-papers/garber-et-al-2026-tamari-boolean-antichains",
-  "site_url": "https://papers.trureturing.org/garber-et-al-2026-tamari-boolean-antichains/",
   "doi": "10.5281/zenodo.24637598",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/garber-et-al-2026-tamari-boolean-antichains",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/garber-et-al-2026-tamari-boolean-antichains/",
   "slides": [],
-  "visualizations": []
+  "version": 2,
+  "visualizations": [],
+  "work": "garber-et-al-2026-tamari-boolean-antichains"
 }
